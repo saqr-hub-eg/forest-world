@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0b0805" />
+<title>عالم الغروب — مدينة على حرف الصحرا</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#0b0805;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-user-select:none;user-select:none}
+  #app{position:fixed;inset:0}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  #hint{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:12;color:#f0dfc4;background:rgba(20,14,8,.55);border:1px solid rgba(232,185,106,.3);padding:6px 12px;border-radius:20px;font-size:11.5px;pointer-events:none;backdrop-filter:blur(4px)}
+  #dpad{position:fixed;left:16px;bottom:56px;z-index:10;width:132px;height:132px;display:grid;grid-template-columns:44px 44px 44px;grid-template-rows:44px 44px 44px;touch-action:none}
+  .dbtn{display:flex;align-items:center;justify-content:center;color:#f6e7cd;font-size:16px;font-weight:700;background:rgba(60,40,20,.45);border:1px solid rgba(255,255,255,.2);border-radius:10px;touch-action:none;text-shadow:0 1px 2px #000}
+  #dpad-up{grid-area:1/2/2/3}
+  #dpad-left{grid-area:2/1/3/2}
+  #dpad-down{grid-area:3/2/4/3}
+  #dpad-right{grid-area:2/3/3/4}
+  #btn-run{position:fixed;right:20px;bottom:60px;z-index:10;width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#f4e7d2;font-size:13px;font-weight:700;background:rgba(150,60,30,.55);border:1px solid rgba(255,255,255,.22);touch-action:none;text-shadow:0 1px 2px #000}
+  #hud{position:fixed;top:14px;right:14px;z-index:11;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+  #minimap{width:118px;height:118px;border-radius:50%;background:rgba(20,14,8,.5);box-shadow:0 2px 12px rgba(0,0,0,.5)}
+  #zone{color:#f6e7cd;font-size:11.5px;background:rgba(20,14,8,.55);border:1px solid rgba(232,185,106,.3);padding:3px 10px;border-radius:14px;backdrop-filter:blur(4px)}
+  #vignette{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 52%,rgba(0,0,0,.45) 100%)}
+  #fade{position:fixed;inset:0;background:#000;z-index:20;pointer-events:none;opacity:1}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="vignette"></div>
+<div id="hud"><canvas id="minimap" width="236" height="236"></canvas><div id="zone">الصحراء المفتوحة</div></div>
+<div id="dpad">
+  <div class="dbtn" id="dpad-up">▲</div>
+  <div class="dbtn" id="dpad-left">◀</div>
+  <div class="dbtn" id="dpad-down">▼</div>
+  <div class="dbtn" id="dpad-right">▶</div>
+</div>
+<div id="btn-run">جري</div>
+<div id="hint">اسحب الشاشة للنظر · WASD أو الأسهم للمشي · Shift للجري · مسافة للقفز</div>
+<div id="fade"></div>
+<script src="/world_v15.js"></script>
+</body>
+</html>

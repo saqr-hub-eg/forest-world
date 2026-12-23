@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#2a1f14" />
+<title>The Lost Temple — Desert</title>
+<style>
+  html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#120e09;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-user-select:none;user-select:none}
+  #app{position:fixed;inset:0}
+  canvas{display:block;width:100%;height:100%;touch-action:none}
+  #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#3a2a18,#0b0805 75%);color:#e8d5b5;font-size:15px;z-index:30}
+  #loading .spin{width:32px;height:32px;margin-right:12px;border-radius:50%;border:3px solid rgba(232,213,181,.25);border-top-color:#e8b96a;animation:sp 1s linear infinite}
+  @keyframes sp{to{transform:rotate(360deg)}}
+
+  /* player panel */
+  #panel{position:fixed;left:14px;top:14px;z-index:10;display:flex;gap:10px;align-items:center;pointer-events:none}
+  #portrait{width:58px;height:58px;border-radius:50%;border:2px solid rgba(232,185,106,.85);box-shadow:0 3px 12px rgba(0,0,0,.5);overflow:hidden;background:#2b1d10;flex:0 0 auto}
+  #portrait canvas{width:100%;height:100%}
+  #vitals{width:190px}
+  .bar{height:11px;border-radius:6px;background:rgba(0,0,0,.5);overflow:hidden;margin-bottom:5px;border:1px solid rgba(255,255,255,.16)}
+  .bar i{display:block;height:100%;width:100%;transition:width .15s}
+  #hp-player{background:linear-gradient(90deg,#7ae58f,#2fa85a)}
+  #stamina{background:linear-gradient(90deg,#ffd479,#e6a02a)}
+  .lbl{color:rgba(255,255,255,.65);font-size:9px;letter-spacing:1.4px;margin-bottom:3px;text-shadow:0 1px 2px #000}
+  #enemywrap{position:fixed;left:50%;transform:translateX(-50%);top:14px;width:38%;max-width:420px;z-index:10;pointer-events:none;opacity:.95}
+  #hp-enemy{background:linear-gradient(90deg,#f08080,#c03030)}
+
+  /* minimap */
+  #mapwrap{position:fixed;right:14px;top:14px;z-index:10;width:96px;height:96px;border-radius:50%;border:2px solid rgba(232,185,106,.75);overflow:hidden;box-shadow:0 3px 12px rgba(0,0,0,.55);background:rgba(20,14,8,.6)}
+  #map{width:100%;height:100%;display:block}
+  #compass{position:fixed;right:47px;top:112px;z-index:10;color:#ffd9a0;font-size:10px;font-weight:700;letter-spacing:1px;text-shadow:0 1px 3px #000}
+
+  /* quest */
+  #quest{position:fixed;left:14px;top:92px;z-index:10;max-width:230px;padding:8px 11px;border-radius:8px;background:rgba(20,14,8,.55);border:1px solid rgba(232,185,106,.35);color:#f0dfc4;font-size:11.5px;line-height:1.45;pointer-events:none;backdrop-filter:blur(3px)}
+  #quest b{display:block;color:#ffd9a0;font-size:12px;margin-bottom:2px;letter-spacing:.3px}
+
+  /* controls */
+  #base{position:fixed;left:18px;bottom:22px;width:126px;height:126px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);z-index:10;touch-action:none}
+  #stick{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(240,226,200,.5);box-shadow:0 2px 10px rgba(0,0,0,.4)}
+  #knob{width:54px;height:54px;border-radius:50%}
+  .btn{position:fixed;z-index:10;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#f4e7d2;font-size:12px;font-weight:600;letter-spacing:.5px;border:1px solid rgba(255,255,255,.22);background:rgba(60,40,20,.45);backdrop-filter:blur(3px);touch-action:none;text-shadow:0 1px 2px #000}
+  #btn-punch{right:22px;bottom:104px;width:74px;height:74px;background:rgba(150,60,30,.6)}
+  #btn-kick{right:106px;bottom:40px;width:64px;height:64px;background:rgba(120,70,20,.55)}
+  #btn-block{right:26px;bottom:26px;width:62px;height:62px;background:rgba(40,80,120,.55)}
+  #btn-run{right:106px;bottom:112px;width:56px;height:56px;background:rgba(60,90,40,.55);font-size:11px}
+  #btn-jump{right:170px;bottom:34px;width:58px;height:58px;background:rgba(90,60,110,.55);font-size:11px}
+  #btn-bag{right:176px;bottom:104px;width:50px;height:50px;background:rgba(40,40,60,.55);font-size:11px}
+  #grade{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,rgba(0,0,0,0) 42%,rgba(40,18,4,.42) 100%);mix-blend-mode:multiply}
+  #err{display:none;position:fixed;left:10px;right:10px;top:60px;z-index:40;background:rgba(120,20,20,.94);color:#fff;font-size:12px;padding:10px;border-radius:8px;white-space:pre-wrap;max-height:40%;overflow:auto}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="grade"></div>
+
+<div id="panel">
+  <div id="portrait"><canvas id="face" width="116" height="116"></canvas></div>
+  <div id="vitals">
+    <div class="lbl">HEALTH</div>
+    <div class="bar"><i id="hp-player"></i></div>
+    <div class="lbl">STAMINA</div>
+    <div class="bar"><i id="stamina"></i></div>
+  </div>
+</div>
+
+<div id="enemywrap">
+  <div class="lbl">ENEMY</div>
+  <div class="bar"><i id="hp-enemy"></i></div>
+</div>
+
+<div id="mapwrap"><canvas id="map" width="192" height="192"></canvas></div>
+<div id="compass">N</div>
+
+<div id="quest"><b>The Lost Temple</b>Explore the ancient ruins and reach the oasis.</div>
+
+<div id="base"><div id="stick"><div id="knob"></div></div></div>
+<div class="btn" id="btn-run">RUN</div>
+<div class="btn" id="btn-jump">JUMP</div>
+<div class="btn" id="btn-punch">PUNCH</div>
+<div class="btn" id="btn-kick">KICK</div>
+<div class="btn" id="btn-block">BLOCK</div>
+<div class="btn" id="btn-bag">BAG</div>
+<div id="err"></div>
+<div id="loading"><div class="spin"></div><span>Loading desert…</span></div>
+<script src="/game_v11.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#1d2a17" />
+<title>غابة — Forest World</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #10160f; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #app { position: fixed; inset: 0; }
+  canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+  #loading {
+    position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 40%, #26331d, #0c120b 75%);
+    color: #d7e3c8; font-size: 15px; letter-spacing: .5px; z-index: 20; transition: opacity .6s;
+  }
+  #loading .spin {
+    width: 34px; height: 34px; margin-right: 12px; border-radius: 50%;
+    border: 3px solid rgba(215,227,200,.25); border-top-color: #b9d18d; animation: sp 1s linear infinite;
+  }
+  @keyframes sp { to { transform: rotate(360deg); } }
+  #base {
+    position: fixed; left: 22px; bottom: 26px; width: 128px; height: 128px; border-radius: 50%;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18);
+    backdrop-filter: blur(4px); z-index: 10; touch-action: none;
+  }
+  #stick {
+    position: absolute; left: 50%; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -28px;
+    border-radius: 50%; background: rgba(226,240,205,.55); box-shadow: 0 2px 10px rgba(0,0,0,.35);
+    display: flex; align-items: center; justify-content: center;
+  }
+  #knob { width: 56px; height: 56px; border-radius: 50%; transition: transform .05s linear; }
+  #hud {
+    position: fixed; right: 14px; top: 12px; color: rgba(230,240,215,.65); font-size: 11px; z-index: 10;
+    background: rgba(0,0,0,.25); padding: 3px 7px; border-radius: 6px;
+  }
+  #err {
+    display: none; position: fixed; left: 10px; right: 10px; top: 10px; z-index: 30;
+    background: rgba(120,20,20,.92); color: #fff; font-size: 12px; padding: 10px; border-radius: 8px;
+    white-space: pre-wrap; max-height: 40%; overflow: auto;
+  }
+  #title {
+    position: fixed; left: 50%; top: 14px; transform: translateX(-50%); color: rgba(232,240,220,.55);
+    font-size: 12px; letter-spacing: 3px; text-transform: uppercase; z-index: 10; pointer-events: none;
+  }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="title">Forest World</div>
+<div id="base"><div id="stick"><div id="knob"></div></div></div>
+<div id="hud">0%</div>
+<div id="err"></div>
+<div id="loading"><div class="spin"></div><span>Loading world…</span></div>
+<script src="/app.js"></script>
+</body>
+</html>
